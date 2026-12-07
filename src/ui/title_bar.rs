@@ -22,7 +22,7 @@ pub fn show(ui: &mut egui::Ui, icon: Option<&TextureHandle>, title: &str) {
             ui.add(egui::Image::new(icon).fit_to_exact_size(egui::vec2(18.0, 18.0)));
         }
         ui.add_space(-2.0);
-        ui.label(RichText::new(title).size(10.0).color(egui::Color32::from_rgb(0xB8, 0xB8, 0xB8)));
+        ui.label(RichText::new(title).size(10.0).color(egui::Color32::from_rgb(0xDA, 0xDA, 0xE0)));
 
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_space(8.0);

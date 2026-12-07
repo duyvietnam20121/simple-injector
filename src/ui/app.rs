@@ -13,7 +13,7 @@ use egui::{
 use egui_extras::{Column, TableBuilder};
 
 use super::add_flag_dialog::{AddFlagDialog, DialogResult};
-use super::style::{self, BAD, DIM, GOOD, HINT, PENDING, WARN};
+use super::style::{self, BAD, DIM, GOOD, HINT, PENDING, TEXT, WARN};
 use super::window_sizing::{Area, Size, centered_in, fit_to_screen};
 use super::{dialogs, title_bar};
 use crate::core::apply::{FlagStatus, apply_flags};
@@ -524,7 +524,7 @@ impl SimpleInjectorApp {
                 ""
             };
             let response = ui.add(
-                egui::Label::new(RichText::new(format!("{text}{arrow}")).size(10.0).color(DIM).strong())
+                egui::Label::new(RichText::new(format!("{text}{arrow}")).size(10.5).color(TEXT).strong())
                     .sense(Sense::click()),
             );
             if response.clicked() {
@@ -536,7 +536,7 @@ impl SimpleInjectorApp {
         TableBuilder::new(ui)
             .sense(Sense::click())
             .resizable(true)
-            .striped(false)
+            .striped(true)
             .auto_shrink([false, false])
             .max_scroll_height(f32::INFINITY)
             .column(Column::remainder().at_least(120.0).clip(true))
@@ -699,7 +699,7 @@ impl SimpleInjectorApp {
                 let offset = step as f32 * 4.0;
                 ui.painter().line_segment(
                     [grip_rect.right_bottom() - egui::vec2(offset, 0.0), grip_rect.right_bottom() - egui::vec2(0.0, offset)],
-                    Stroke::new(1.0, grip_color),
+                    Stroke::new(1.0_f32, grip_color),
                 );
             }
             if grip.hovered() {
@@ -718,9 +718,9 @@ impl SimpleInjectorApp {
                         self.save_settings();
                     }
 
-                    let apply = egui::Button::new(RichText::new("Apply All").size(12.0).strong())
-                        .fill(Color32::from_rgb(0x35, 0x10, 0x10))
-                        .stroke(Stroke::new(1.0, Color32::from_rgb(0x6B, 0x24, 0x24)))
+                    let apply = egui::Button::new(RichText::new("Apply All").size(12.5).strong().color(Color32::WHITE))
+                        .fill(Color32::from_rgb(0x6A, 0x1E, 0x24))
+                        .stroke(Stroke::new(1.0_f32, Color32::from_rgb(0xC4, 0x4A, 0x4A)))
                         .corner_radius(CornerRadius::same(5));
                     if ui.add_enabled_ui(self.can_apply(), |ui| ui.add_sized([150.0, 34.0], apply)).inner.clicked() {
                         self.apply_all(true);
@@ -746,7 +746,7 @@ impl eframe::App for SimpleInjectorApp {
             window_rect.shrink(0.5),
             CornerRadius::same(style::WINDOW_RADIUS),
             style::BACKGROUND,
-            Stroke::new(1.0, style::BORDER),
+            Stroke::new(1.0_f32, style::BORDER),
             egui::StrokeKind::Inside,
         );
 
