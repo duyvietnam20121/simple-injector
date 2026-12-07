@@ -1,78 +1,41 @@
-name: Simple Injector - Windows Build and Tests
+name: CI
 
-"on":
+on:
   push:
-    branches: [main, master]
-    paths:
-      - "src/**"
-      - "resources/**"
-      - "tests/**"
-      - "CMakeLists.txt"
-      - ".github/workflows/ci.yml"
+    branches: [main]
   pull_request:
-    paths:
-      - "src/**"
-      - "resources/**"
-      - "tests/**"
-      - "CMakeLists.txt"
-      - ".github/workflows/ci.yml"
-  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: always
 
 jobs:
-  build-test:
-    name: Build x64 / Unit tests
-    runs-on: windows-2022
+  build:
+    runs-on: windows-latest
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install Qt
-        id: install-qt
-        uses: jurplel/install-qt-action@v4
+      - name: Install Rust (stable, edition 2024)
+        uses: dtolnay/rust-toolchain@stable
         with:
-          version: "6.8.3"
-          host: windows
-          target: desktop
-          arch: win64_msvc2022_64
-          cache: true
+          components: clippy
 
-      - name: Configure CMake
-        run: >-
-          cmake -S . -B build
-          -DCMAKE_PREFIX_PATH="${{ steps.install-qt.outputs.qt-root-dir }}"
-          -DBUILD_TESTING=ON
+      - uses: Swatinem/rust-cache@v2
 
-      - name: Build application and tests
-        run: cmake --build build --config Release --parallel
+      - name: Clippy
+        run: cargo clippy --all-targets
 
-      - name: Run unit tests (CTest)
-        shell: pwsh
-        run: |
-          $qtRoot = "${{ steps.install-qt.outputs.qt-root-dir }}"
-          $env:PATH = "$qtRoot/bin;$env:PATH"
-          $env:QT_QPA_PLATFORM = "offscreen"
-          $env:QT_PLUGIN_PATH = "$qtRoot/plugins"
-          ctest --test-dir build -C Release --output-on-failure
+      - name: Test
+        run: cargo test --lib
 
-      - name: Prepare portable application folder
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path package | Out-Null
-          Copy-Item "build/Release/SimpleInjector.exe" "package/SimpleInjector.exe"
-          windeployqt --release --no-translations --no-compiler-runtime --dir package "package/SimpleInjector.exe"
+      - name: Build release
+        run: cargo build --release
 
-      # upload-artifact compresses the folder itself; no Compress-Archive needed (avoids a zip inside a zip).
-      - name: Upload Windows build artifact
+      - name: Upload SimpleInjector.exe
         uses: actions/upload-artifact@v4
         with:
-          name: Simple-Injector-windows-x64
-          path: package/
+          name: SimpleInjector-windows-x64
+          path: target/release/SimpleInjector.exe
           if-no-files-found: error
-          retention-days: 14

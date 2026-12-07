@@ -1,6 +1,5 @@
-/build/
+/target/
 /package/
 *.user
 *.suo
 .vs/
-CMakeUserPresets.json
