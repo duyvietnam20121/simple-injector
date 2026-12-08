@@ -1,12 +1,14 @@
 //! The "Add FFlags" dialog: paste a JSON object or import it from a file.
 
-use egui::{Align, Context, FontId, Id, Layout, Modal, RichText, TextEdit, Vec2};
+use egui::{Context, FontId, Id, Modal, RichText, TextEdit};
 
 use super::dialogs;
 use super::style::ACCENT;
 use crate::core::json_io::{JsonObject, parse_json_object};
 
 const MAX_IMPORT_BYTES: u64 = 5 * 1024 * 1024;
+const DIALOG_WIDTH: f32 = 480.0;
+const EDITOR_HEIGHT: f32 = 280.0;
 
 #[derive(Default)]
 pub struct AddFlagDialog {
@@ -26,21 +28,25 @@ impl AddFlagDialog {
         let mut result = DialogResult::Open;
 
         let modal = Modal::new(Id::new("add_flag_dialog")).show(ctx, |ui| {
-            ui.set_min_size(Vec2::new(480.0, 400.0));
+            // A fixed size: sizing the editor from the space left over would make the dialog (which
+            // grows to fit its content) one step taller every frame.
+            ui.set_width(DIALOG_WIDTH);
             ui.vertical_centered(|ui| {
                 ui.label(RichText::new("ADD FFLAGS").size(16.0).color(ACCENT));
             });
 
-            let editor_height = (ui.available_height() - 34.0 - 35.0 - 30.0).max(120.0);
-            ui.add_sized(
-                [ui.available_width(), editor_height],
-                TextEdit::multiline(&mut self.text)
-                    .font(FontId::monospace(12.5))
-                    .hint_text("Paste a JSON object here...\nExample:\n{\n  \"SomeFlag\": true,\n  \"SomeInt\": 120\n}"),
-            );
+            egui::ScrollArea::vertical().id_salt("add_flag_text").max_height(EDITOR_HEIGHT).auto_shrink([false, false]).show(ui, |ui| {
+                ui.add(
+                    TextEdit::multiline(&mut self.text)
+                        .font(FontId::monospace(12.5))
+                        .desired_width(f32::INFINITY)
+                        .desired_rows(16)
+                        .hint_text("Paste a JSON object here...\nExample:\n{\n  \"SomeFlag\": true,\n  \"SomeInt\": 120\n}"),
+                );
+            });
 
-            let half = (ui.available_width() - ui.spacing().item_spacing.x) / 2.0;
-            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+            let half = (DIALOG_WIDTH - ui.spacing().item_spacing.x) / 2.0;
+            ui.horizontal(|ui| {
                 if ui.add_sized([half, 34.0], egui::Button::new("ADD")).clicked() {
                     result = self.try_accept();
                 }
@@ -48,7 +54,7 @@ impl AddFlagDialog {
                     result = DialogResult::Cancelled;
                 }
             });
-            if ui.add_sized([ui.available_width(), 35.0], egui::Button::new("IMPORT FROM FILE")).clicked() {
+            if ui.add_sized([DIALOG_WIDTH, 35.0], egui::Button::new("IMPORT FROM FILE")).clicked() {
                 self.import_from_file();
             }
         });
