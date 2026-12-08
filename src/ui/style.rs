@@ -3,16 +3,16 @@
 use egui::{Color32, Context, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke, TextStyle};
 use std::sync::Arc;
 
-pub const BACKGROUND: Color32 = Color32::from_rgb(0x17, 0x17, 0x1B);
-pub const BORDER: Color32 = Color32::from_rgb(0x3E, 0x3E, 0x46);
-pub const TEXT: Color32 = Color32::from_rgb(0xEE, 0xEE, 0xF2);
-pub const GOOD: Color32 = Color32::from_rgb(0x6B, 0xE3, 0x92);
-pub const BAD: Color32 = Color32::from_rgb(0xFF, 0x70, 0x70);
-pub const WARN: Color32 = Color32::from_rgb(0xFF, 0xC0, 0x5A);
-pub const DIM: Color32 = Color32::from_rgb(0xA6, 0xA6, 0xB0);
-pub const HINT: Color32 = Color32::from_rgb(0x8E, 0x8E, 0x98);
-pub const PENDING: Color32 = Color32::from_rgb(0xBC, 0xBC, 0xC6);
-pub const ACCENT: Color32 = Color32::from_rgb(0xFF, 0x6B, 0x6B);
+pub const BACKGROUND: Color32 = Color32::from_rgb(0x2D, 0x2D, 0x33);
+pub const BORDER: Color32 = Color32::from_rgb(0x5C, 0x5C, 0x66);
+pub const TEXT: Color32 = Color32::from_rgb(0xF6, 0xF6, 0xF8);
+pub const GOOD: Color32 = Color32::from_rgb(0x7C, 0xF0, 0xA3);
+pub const BAD: Color32 = Color32::from_rgb(0xFF, 0x82, 0x82);
+pub const WARN: Color32 = Color32::from_rgb(0xFF, 0xCB, 0x6B);
+pub const DIM: Color32 = Color32::from_rgb(0xD0, 0xD0, 0xD8);
+pub const HINT: Color32 = Color32::from_rgb(0xB6, 0xB6, 0xC0);
+pub const PENDING: Color32 = Color32::from_rgb(0xD4, 0xD4, 0xDC);
+pub const ACCENT: Color32 = Color32::from_rgb(0xFF, 0x7A, 0x7A);
 pub const WINDOW_RADIUS: u8 = 12;
 
 pub fn status_color(good: bool) -> Color32 {
@@ -70,27 +70,27 @@ pub fn apply(ctx: &Context) {
         v.window_fill = BACKGROUND;
         v.window_stroke = Stroke::new(1.0_f32, BORDER);
         v.window_corner_radius = CornerRadius::same(10);
-        v.extreme_bg_color = Color32::from_rgb(0x0F, 0x0F, 0x12); // text edits
-        v.faint_bg_color = Color32::from_rgb(0x20, 0x20, 0x26);
-        v.selection.bg_fill = Color32::from_rgb(0x57, 0x25, 0x2A);
+        v.extreme_bg_color = Color32::from_rgb(0x1F, 0x1F, 0x24); // text edits
+        v.faint_bg_color = Color32::from_rgb(0x35, 0x35, 0x3C);
+        v.selection.bg_fill = Color32::from_rgb(0x74, 0x34, 0x3B);
         v.selection.stroke = Stroke::new(1.0_f32, Color32::from_rgb(0xC9, 0xC9, 0xC9));
-        v.text_edit_bg_color = Some(Color32::from_rgb(0x0F, 0x0F, 0x12));
+        v.text_edit_bg_color = Some(Color32::from_rgb(0x1F, 0x1F, 0x24));
 
-        let button_fill = Color32::from_rgb(0x2A, 0x2A, 0x31);
-        let button_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0x50, 0x50, 0x5A));
+        let button_fill = Color32::from_rgb(0x42, 0x42, 0x4B);
+        let button_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0x6A, 0x6A, 0x75));
         v.widgets.noninteractive.bg_fill = BACKGROUND;
-        v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0x44, 0x44, 0x4C));
+        v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0x5E, 0x5E, 0x69));
         v.widgets.noninteractive.corner_radius = radius;
         v.widgets.inactive.bg_fill = button_fill;
         v.widgets.inactive.weak_bg_fill = button_fill;
         v.widgets.inactive.bg_stroke = button_stroke;
         v.widgets.inactive.corner_radius = radius;
-        v.widgets.hovered.bg_fill = Color32::from_rgb(0x44, 0x2B, 0x30);
-        v.widgets.hovered.weak_bg_fill = Color32::from_rgb(0x44, 0x2B, 0x30);
-        v.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0xA8, 0x4E, 0x4E));
+        v.widgets.hovered.bg_fill = Color32::from_rgb(0x5E, 0x3C, 0x42);
+        v.widgets.hovered.weak_bg_fill = Color32::from_rgb(0x5E, 0x3C, 0x42);
+        v.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(0xD2, 0x68, 0x68));
         v.widgets.hovered.corner_radius = radius;
-        v.widgets.active.bg_fill = Color32::from_rgb(0x70, 0x22, 0x26);
-        v.widgets.active.weak_bg_fill = Color32::from_rgb(0x70, 0x22, 0x26);
+        v.widgets.active.bg_fill = Color32::from_rgb(0x8A, 0x2E, 0x34);
+        v.widgets.active.weak_bg_fill = Color32::from_rgb(0x8A, 0x2E, 0x34);
         v.widgets.active.corner_radius = radius;
     });
 }

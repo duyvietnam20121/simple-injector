@@ -719,8 +719,8 @@ impl SimpleInjectorApp {
                     }
 
                     let apply = egui::Button::new(RichText::new("Apply All").size(12.5).strong().color(Color32::WHITE))
-                        .fill(Color32::from_rgb(0x6A, 0x1E, 0x24))
-                        .stroke(Stroke::new(1.0_f32, Color32::from_rgb(0xC4, 0x4A, 0x4A)))
+                        .fill(Color32::from_rgb(0x86, 0x2A, 0x30))
+                        .stroke(Stroke::new(1.0_f32, Color32::from_rgb(0xE0, 0x70, 0x70)))
                         .corner_radius(CornerRadius::same(5));
                     if ui.add_enabled_ui(self.can_apply(), |ui| ui.add_sized([150.0, 34.0], apply)).inner.clicked() {
                         self.apply_all(true);
